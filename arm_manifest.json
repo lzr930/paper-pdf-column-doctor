@@ -8,7 +8,8 @@
       "排得对：几何阅读顺序——位置排序+行中线分块+双栏区带；跨栏/跨页续接显式链接",
       "拆得清：标题/摘要/编号章节/题注（要求冒号）/参考文献逐块分类，纯文本形状证据",
       "核得回：页码+块id+bbox 三重定位；16 项审计全部离线可重放"
-    ]
+    ],
+    "github_url": "https://github.com/lzr930/paper-pdf-column-doctor"
   },
   "entrypoint": "scripts/run_all.py",
   "entrypoint_args": [
@@ -70,7 +71,8 @@
     "blocks": "examples/demo-case/output/blocks.json",
     "diagnosis": "examples/demo-case/output/diagnosis.json",
     "report": "examples/demo-case/output/report.md",
-    "inputs": "examples/demo-case/input/（case.json、task.md、project/paper.pdf.txt）"
+    "inputs": "examples/demo-case/input/（case.json、task.md、project/paper.pdf.txt）",
+    "rubric_mapping": "references/quality-rubric.md（官方 15 评分点逐项对照证据）"
   },
   "trace": {
     "files": [],
@@ -79,6 +81,7 @@
   },
   "bundle_files": [
     "Dockerfile.txt",
+    "GITHUB_URL.txt",
     "README.md",
     "SKILL.md",
     "arm_manifest.json",
@@ -96,6 +99,7 @@
     "examples/demo-case/output/report.md",
     "examples/demo-case/output/result.json",
     "references/output-contract.md",
+    "references/quality-rubric.md",
     "references/workflow.md",
     "requirements.txt",
     "results/run.txt",

@@ -1,5 +1,8 @@
 # pdf-column-doctor — 阅读01｜文献文档解析
 
+> 公开仓库：https://github.com/lzr930/paper-pdf-column-doctor （与本包同步，评审无需登录即可查看全部脚本、demo 与实跑证据）。
+> 评分维度逐项对照表：`references/quality-rubric.md`；输出契约：`references/output-contract.md`。
+
 双栏/多栏科研 PDF → 可复核结构化结果。方向：**多栏阅读顺序与文字提取**，
 附「核得回」证据层（页码 + 块 id + bbox 三重定位，离线重放审计）。
 
