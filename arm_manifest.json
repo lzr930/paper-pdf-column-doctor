@@ -1,0 +1,197 @@
+{
+  "arm_version": "1.0",
+  "paper": {
+    "title": "阅读01｜文献文档解析",
+    "challenge_id": "product-arena-08-3027d350",
+    "target_claims": [
+      "提得全：覆盖账目——原始提取每一行落入正文/页眉/页脚/不确定之一，缺失行数与字符覆盖率入报告",
+      "排得对：几何阅读顺序——位置排序+行中线分块+双栏区带；跨栏/跨页续接显式链接",
+      "拆得清：标题/摘要/编号章节/题注（要求冒号）/参考文献逐块分类，纯文本形状证据",
+      "核得回：页码+块id+bbox 三重定位；16 项审计全部离线可重放"
+    ]
+  },
+  "entrypoint": "scripts/run_all.py",
+  "entrypoint_args": [
+    "--input",
+    "examples/demo-case/input",
+    "--work",
+    ".t/work",
+    "--out",
+    "examples/demo-case/output",
+    "--built-at",
+    "2026-12-04T00:00:00Z"
+  ],
+  "execution": {
+    "log_path": "results/run.txt",
+    "exit_code": 0,
+    "ran_at": "2026-12-04T00:00:00Z",
+    "ran_by": "agent:pdf-column-doctor",
+    "wall_time_s": 0.8,
+    "note": "run.txt 为一次真实运行的日志（exit 0）；决策记录在 diagnosis/qa-report"
+  },
+  "skills": {
+    "name": "pdf-column-doctor",
+    "language": "python (pdfminer.six + stdlib)",
+    "modules": [
+      "pdflib",
+      "orderlib",
+      "structlib",
+      "pdfaudit",
+      "run_all",
+      "selfcheck",
+      "baseline",
+      "reproduce",
+      "write_trace"
+    ],
+    "execution": "results/run.txt 为一次真实运行，exit 0",
+    "inputs": "case.json + task.md + PDF（随包 .pdf.txt 形式）",
+    "outputs": "result.json + report.md + blocks.json 证据层 + 审计"
+  },
+  "qa": {
+    "audit_checks": 16,
+    "audit_errors": 0,
+    "audit_warnings": 0,
+    "backend": "pdfminer.six 20260107 (layout)",
+    "pages": 2,
+    "blocks": 51,
+    "layouts": {
+      "1": "two-column",
+      "2": "two-column"
+    },
+    "continuations": 24,
+    "missing_lines": 0,
+    "uncertainty": 0,
+    "status": "success",
+    "selfcheck": "15/15 checks passed (audit replay + 14 tampers)",
+    "reproduce": "11/11 rows passed (budget/syntax/utf8/whitelist/manifest/example/sha/selfcheck/baseline/rerun/no-backend)"
+  },
+  "evidence_map": {
+    "extraction": "examples/demo-case/output/extraction.txt",
+    "blocks": "examples/demo-case/output/blocks.json",
+    "diagnosis": "examples/demo-case/output/diagnosis.json",
+    "report": "examples/demo-case/output/report.md",
+    "inputs": "examples/demo-case/input/（case.json、task.md、project/paper.pdf.txt）"
+  },
+  "trace": {
+    "files": [],
+    "step_count": 15,
+    "note": "trace 由 src/write_trace.py 生成到包外路径，随提交命令 --trace 上传（平台资源类型白名单）"
+  },
+  "bundle_files": [
+    "Dockerfile.txt",
+    "README.md",
+    "SKILL.md",
+    "arm_manifest.json",
+    "characterization.json",
+    "environment/resources.yaml",
+    "examples/demo-case/input/case.json",
+    "examples/demo-case/input/project/paper.pdf.txt",
+    "examples/demo-case/input/task.md",
+    "examples/demo-case/output/SHA256SUMS.txt",
+    "examples/demo-case/output/blocks.json",
+    "examples/demo-case/output/buildinfo.json",
+    "examples/demo-case/output/diagnosis.json",
+    "examples/demo-case/output/extraction.txt",
+    "examples/demo-case/output/qa-report.json",
+    "examples/demo-case/output/report.md",
+    "examples/demo-case/output/result.json",
+    "references/output-contract.md",
+    "references/workflow.md",
+    "requirements.txt",
+    "results/run.txt",
+    "scripts/baseline.py",
+    "scripts/matlib.py",
+    "scripts/orderlib.py",
+    "scripts/pdfaudit.py",
+    "scripts/pdflib.py",
+    "scripts/run_all.py",
+    "scripts/selfcheck.py",
+    "scripts/structlib.py",
+    "src/reproduce.py",
+    "src/write_trace.py",
+    "tools/make_demo_pdf.py"
+  ],
+  "artifacts": [
+    {
+      "id": "sha256sums-txt",
+      "path": "examples/demo-case/output/SHA256SUMS.txt",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "9f8819fdbaf5addd580022a93d0d3d9a674c004f18be7b550ce6a834eb354d63",
+      "bytes": 556
+    },
+    {
+      "id": "blocks-json",
+      "path": "examples/demo-case/output/blocks.json",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "19b9b92e1a6e6e9663662051764aec08e7975eb05c4a41ccc267bb3dfea00dad",
+      "bytes": 26312
+    },
+    {
+      "id": "buildinfo-json",
+      "path": "examples/demo-case/output/buildinfo.json",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "b2c69c43503e8c3151e8603278ee4d85840b0d6a3009ffb3a4e3799e3b69d3c7",
+      "bytes": 446
+    },
+    {
+      "id": "diagnosis-json",
+      "path": "examples/demo-case/output/diagnosis.json",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "520992c59673fbf2f167e4fb6e1b01ea758ac09167761204758f65f9899d66e6",
+      "bytes": 2133
+    },
+    {
+      "id": "extraction-txt",
+      "path": "examples/demo-case/output/extraction.txt",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "760870ca18986da1dc35128b75af44c6eca5f29667c5f4fc6606908b805b8fef",
+      "bytes": 3077
+    },
+    {
+      "id": "qa-report-json",
+      "path": "examples/demo-case/output/qa-report.json",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "9a97d3808465bf7d5690ac8e39bb1e76da44d35c62779a6c8c09d00f4a390d93",
+      "bytes": 1896
+    },
+    {
+      "id": "report-md",
+      "path": "examples/demo-case/output/report.md",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "55ade0d4755952d77e94818912787ebb6c1142de4f0939e356595cb795a1d6cc",
+      "bytes": 5229
+    },
+    {
+      "id": "result-json",
+      "path": "examples/demo-case/output/result.json",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "0cdc1b7375bea6da732e3e300ab36e23654fbcd8d9d46420626d8b06cfddea4c",
+      "bytes": 8702
+    }
+  ],
+  "inputs": [
+    {
+      "path": "examples/demo-case/input/case.json",
+      "bytes": 1158,
+      "checksum_sha256": "0fcdd01b5029780b790e1ee1f7bcb014d6a44c2354366e436b0ac67252ee6a3e"
+    },
+    {
+      "path": "examples/demo-case/input/project/paper.pdf.txt",
+      "bytes": 6408,
+      "checksum_sha256": "fa6c35086b9bd09a50624ef616216a6fc294399606086e3afaf1b016d426d8e2"
+    },
+    {
+      "path": "examples/demo-case/input/task.md",
+      "bytes": 942,
+      "checksum_sha256": "eab621efa6dd33f4add68285a6f17c858fa60c3aeb2114d48d08822118f23a1e"
+    }
+  ]
+}

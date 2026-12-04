@@ -1,0 +1,88 @@
+{
+  "audit_total": 16,
+  "audit_errors": 0,
+  "audit_warnings": 0,
+  "audit_rows": [
+    {
+      "name": "SCHEMA_FIELDS",
+      "ok": true,
+      "detail": "case_id + 7 contract fields + status/uncertainty/sources"
+    },
+    {
+      "name": "NO_FABRICATED",
+      "ok": true,
+      "detail": "62 lines replayed; offenders: none"
+    },
+    {
+      "name": "COVERAGE",
+      "ok": true,
+      "detail": "62/62 raw lines placed; missing: none"
+    },
+    {
+      "name": "ORDER_COMPLETE",
+      "ok": true,
+      "detail": "dupes=[] absent=[] fake=[]"
+    },
+    {
+      "name": "ORDER_COLUMNS",
+      "ok": true,
+      "detail": "left-after-right violations: none"
+    },
+    {
+      "name": "BAND_SEPARATION",
+      "ok": true,
+      "detail": "leaks: none"
+    },
+    {
+      "name": "EVIDENCE_BIND",
+      "ok": true,
+      "detail": "missing=[] bbox_bad=[]"
+    },
+    {
+      "name": "QUOTE_VERBATIM",
+      "ok": true,
+      "detail": "mutated: none"
+    },
+    {
+      "name": "CAPTIONS_KEPT",
+      "ok": true,
+      "detail": "missing: none"
+    },
+    {
+      "name": "REFS_LOCATED",
+      "ok": true,
+      "detail": "2 ref blocks, 2 listed, missing=none"
+    },
+    {
+      "name": "NO_TEXT_LAYER_MARKED",
+      "ok": true,
+      "detail": "empty=[] flagged=[]"
+    },
+    {
+      "name": "CONTINUATION_LINKS",
+      "ok": true,
+      "detail": "24 links checked; bad: none"
+    },
+    {
+      "name": "BLOCK_EVIDENCE",
+      "ok": true,
+      "detail": "51/51 body blocks with geometry evidence"
+    },
+    {
+      "name": "STRUCTURE_REPORT",
+      "ok": true,
+      "detail": "silent omissions: none"
+    },
+    {
+      "name": "FULL_TEXT_EVIDENCE",
+      "ok": true,
+      "detail": "51/51 body blocks tagged"
+    },
+    {
+      "name": "STATUS_HONEST",
+      "ok": true,
+      "detail": "status=pending-audit (uncertainty=0 fields -> expect success)"
+    }
+  ],
+  "gaps": false
+}

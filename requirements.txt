@@ -1,0 +1,22 @@
+# pdf-column-doctor — dependency notes
+
+Python side:
+  pdfminer.six  (pip install pdfminer.six)   # primary extraction backend
+  stdlib only otherwise
+
+Backend probe order at runtime:
+
+    1. pdfminer.six        layout mode: per-line text + bbox + font size
+    2. pdftotext -bbox     bbox mode (poppler CLI), plain fallback
+    3. pypdf               plain text only (no coordinates)
+    4. (none)              status=partial, every contract field unreported
+
+Without any backend the pipeline still writes an honest result.json
+(status=partial) and passes all offline audit rows that do not depend on
+geometry (BLOCK_EVIDENCE is skipped honestly in plain mode).
+
+Determinism: --built-at fixed; no timestamps inside artefacts beyond
+built_at itself; extraction and ordering are pure functions of the PDF.
+
+Per-run budget: extraction < 120 s per page; the platform 900 s budget
+covers the three fixed cases with the same backend.

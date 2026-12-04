@@ -1,0 +1,34 @@
+# runtime contract (pinned image: scientific-python + pdf tools)
+image: scientific-python
+entry: scripts/run_all.py
+args:
+  - --input /input            # case.json + task.md + 待解析 PDF（.pdf.txt 形式自动还原）
+  - --work /app/work          # PDF 拷贝与提取在这里发生；中间产物保留
+  - --out /app/output         # result.json + report.md + blocks.json + 证据层
+  - --built-at <fixed>        # 固定后两次运行逐字节一致
+
+backends: [pdfminer.six, pdftotext -bbox, pdftotext plain, pypdf]  # 按序探测
+dependencies: pdfminer.six (pip install pdfminer.six)；无后端时 status=partial
+runtime:
+  python: ">=3.9"
+outputs:
+  - result.json         # 契约结果（case_id + output_contract 全部字段）
+  - report.md           # 人类可读解析报告
+  - blocks.json         # 证据层：id/page/bbox/band/kind/col/续接
+  - extraction.txt      # 后端原始行级提取（审计地面真值）
+  - diagnosis.json      # 栏位/band/覆盖账目/续接
+  - buildinfo.json      # 后端版本/页数/块数/哈希
+  - qa-report.json      # 16 项审计逐项结果
+  - SHA256SUMS          # 产物哈希（随包以 SHA256SUMS.txt 提交）
+package_check:
+  command: python src/reproduce.py
+  expect: "11/11 rows passed"         # 预算/语法/UTF-8/白名单/manifest/示例/SHA/自查/基线/两轮一致/无后端
+selfcheck:
+  command: python scripts/selfcheck.py --input examples/demo-case/input
+  expect: "15/15 checks passed"       # 审计重放 + 14 篡改负例（无需 PDF 后端）
+
+budget:
+  files: 50                  # 平台静态资源上限
+  file_bytes: 500KB
+  total_bytes: 2MB
+  types_allowlist: [".md", ".json", ".py", ".yaml", ".txt", ".csv"]

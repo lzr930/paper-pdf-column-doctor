@@ -1,0 +1,46 @@
+{
+  "skill_name": "pdf-column-doctor",
+  "challenge": "阅读01｜文献文档解析 (product-arena-08-3027d350)",
+  "direction": "多栏阅读顺序与文字提取 + 证据回指（核得回）",
+  "behavioral_characterization": {
+    "inputs_accepted": [
+      "case.json（必需，含 case_id 与 output_contract）",
+      "task.md（可选）",
+      "PDF：*.pdf 或随包 *.pdf.txt 形式（运行时还原）"
+    ],
+    "outputs_produced": [
+      "result.json（契约字段 + status + uncertainty + sources）",
+      "report.md（阅读顺序正文，每段 [pNN-bMM] 证据前缀）",
+      "blocks.json（证据层：id/page/bbox/band/kind/col/续接链接）",
+      "extraction.txt（后端原始行级提取，审计地面真值）",
+      "diagnosis.json / buildinfo.json / qa-report.json / SHA256SUMS"
+    ],
+    "reading_order_guarantees": [
+      "layout 模式：几何顺序（区带 + 栏内 y 排序），ORDER_COLUMNS 审计锁定不串栏",
+      "bbox 模式：伪行合并，顺序部分可信，报告中说明",
+      "plain 模式：绘制顺序，uncertainty 声明顺序未验证"
+    ],
+    "honest_degradation": [
+      "无后端 → status=partial，契约字段全部 unreported，零编造",
+      "无文字层页 → 页码进 uncertainty，不做 OCR 猜测",
+      "未知契约字段 → 'unreported for this run'，不虚构",
+      "结果 status 与 uncertainty 由 STATUS_HONEST 审计强制一致"
+    ],
+    "verification": {
+      "audit": "16 项离线重放（extraction/blocks/result 三方互证）",
+      "selfcheck": "15/15：审计重放 + 14 个篡改负例，每个负例精确翻转预期检查项",
+      "reproduce": "11/11：预算/语法/UTF-8/白名单/manifest/示例/SHA/自查/基线/两轮逐字节一致/无后端诚实路径",
+      "baseline": "朴素 extract_text 对照：失败 STRUCTURE_REPORT 与 FULL_TEXT_EVIDENCE"
+    }
+  },
+  "non_goals": [
+    "OCR：扫描页只标注页码，不猜测文字",
+    "图表内容理解：题注按结构元素识别，不解读科学含义",
+    "完整 PDF 解析系统：聚焦双栏阅读顺序这一个版式问题"
+  ],
+  "failure_modes_documented": [
+    "非常规版式（边注占半页）退化为保守分组，uncertainty 说明",
+    "加密/损坏 PDF：后端错误记录于 diagnosis.backend_attempts，status=partial",
+    "无坐标后端：顺序未验证必须声明（BAND/EVIDENCE 检查在 plain 模式诚实跳过）"
+  ]
+}

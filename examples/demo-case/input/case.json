@@ -1,0 +1,25 @@
+{
+  "case_id": "reading01-demo-two-column",
+  "challenge_id": "product-arena-08-3027d350",
+  "title": "Reading order recovery on a two-column demo article",
+  "material": {
+    "kind": "pdf",
+    "file": "project/paper.pdf",
+    "note": "bundle form is project/paper.pdf.txt (platform text whitelist); restored to paper.pdf by discover"
+  },
+  "task_summary": "Parse the two-column PDF: recover reading order, keep page/block evidence, list structure and captions, report uncertainty honestly.",
+  "output_contract": {
+    "title": "paper title with block evidence",
+    "abstract": "abstract text with block evidence",
+    "sections": "section list: heading + page + block ids",
+    "captions": "figure/table captions with page and block evidence",
+    "references": "reference items with block evidence",
+    "reading_order": "per-page ordered block ids",
+    "full_text": "markdown full text in reading order with [pXX-bNN] evidence tags"
+  },
+  "constraints": {
+    "evidence": "every claim must carry page and block id",
+    "no_guessing": "pages without a text layer are reported as uncertainty",
+    "verbatim": "quotes replay from blocks.json"
+  }
+}

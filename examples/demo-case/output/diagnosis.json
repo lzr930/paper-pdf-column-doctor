@@ -1,0 +1,139 @@
+{
+  "backend": {
+    "name": "pdfminer.six",
+    "version": "20260107",
+    "mode": "layout"
+  },
+  "backend_attempts": [
+    {
+      "backend": "_extract_pdfminer",
+      "ok": true
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "blocks": 31
+    },
+    {
+      "page": 2,
+      "blocks": 20
+    }
+  ],
+  "layouts": {
+    "1": "two-column",
+    "2": "two-column"
+  },
+  "bands": {
+    "headers_repeated": true
+  },
+  "accounting": {
+    "raw_lines": 62,
+    "block_lines": 62,
+    "missing_lines": 0,
+    "extra_lines": 0,
+    "chars_raw": 2913,
+    "chars_accounted_pct": 100.0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  "continuations": [
+    {
+      "from": "p01-b06",
+      "to": "p01-b07"
+    },
+    {
+      "from": "p01-b07",
+      "to": "p01-b08"
+    },
+    {
+      "from": "p01-b09",
+      "to": "p01-b10"
+    },
+    {
+      "from": "p01-b10",
+      "to": "p01-b11"
+    },
+    {
+      "from": "p01-b12",
+      "to": "p01-b13"
+    },
+    {
+      "from": "p01-b13",
+      "to": "p01-b14"
+    },
+    {
+      "from": "p01-b14",
+      "to": "p01-b15"
+    },
+    {
+      "from": "p01-b18",
+      "to": "p01-b19"
+    },
+    {
+      "from": "p01-b19",
+      "to": "p01-b20"
+    },
+    {
+      "from": "p01-b20",
+      "to": "p01-b21"
+    },
+    {
+      "from": "p01-b21",
+      "to": "p01-b22"
+    },
+    {
+      "from": "p01-b22",
+      "to": "p01-b23"
+    },
+    {
+      "from": "p01-b23",
+      "to": "p01-b24"
+    },
+    {
+      "from": "p01-b24",
+      "to": "p01-b25"
+    },
+    {
+      "from": "p01-b26",
+      "to": "p01-b27"
+    },
+    {
+      "from": "p01-b27",
+      "to": "p01-b28"
+    },
+    {
+      "from": "p01-b29",
+      "to": "p02-b01"
+    },
+    {
+      "from": "p02-b03",
+      "to": "p02-b04"
+    },
+    {
+      "from": "p02-b06",
+      "to": "p02-b07"
+    },
+    {
+      "from": "p02-b07",
+      "to": "p02-b08"
+    },
+    {
+      "from": "p02-b11",
+      "to": "p02-b12"
+    },
+    {
+      "from": "p02-b12",
+      "to": "p02-b13"
+    },
+    {
+      "from": "p02-b13",
+      "to": "p02-b14"
+    },
+    {
+      "from": "p02-b14",
+      "to": "p02-b15"
+    }
+  ],
+  "plain_mode": false
+}

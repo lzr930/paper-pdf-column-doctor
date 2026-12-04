@@ -1,0 +1,64 @@
+=== page 1 ===
+Proc. Workshop on Scientific Document Parsing -- 2026
+Reading Order Recovery for Two-Column Scientific PDFs
+A. Curator, B. Verifier and C. Auditor
+Abstract
+We present a layout-aware extraction pipeline that recovers the reading order of two-column scientific
+PDFs. Blocks are grouped into full-width bands and columns; repeated header and footer bands are
+separated from the body; every retained block keeps a page number and a bounding box so each statement
+can be traced back to its origin. On a two-page mixed-layout article the pipeline accounts for 100
+percent of extracted characters and never interleaves columns. Missing pieces, such as pages without a
+text layer, are reported as uncertainty instead of being guessed.
+1  Introduction
+2  Methods
+Scientific papers are usually typeset in two columns. A naive
+extractor concatenates text in draw order or visual order and
+produces sentences that splice the two columns together.
+Downstream tasks such as translation, question answering and
+knowledge extraction then read broken sentences. The first
+step of reliable parsing is therefore a correct reading order.
+We keep three invariants. First, no character is dropped
+silently: everything the backend extracts is either placed in
+the body, kept as a header or footer band, or reported as
+unresolved. Second, columns never interleave inside one band.
+Third, every block carries a page and a bounding box.
+The pipeline works in five steps. Discover reads the case
+metadata and locates the PDF. Probe selects an extraction
+backend and records its name and version. Extract turns the
+page into text lines with boxes. Order detects the column
+layout, separates repeated bands and sorts blocks. Audit
+replays every claim against the raw extraction before the
+result is assembled, so a broken run fails loudly rather than
+shipping a smooth-looking guess.
+Cross-page continuation is recorded, not merged: when a
+column ends mid-sentence we link the two blocks and let the
+reader join them with one click; hyphenation like theo-
+retical models is re-joined inside a block and counted.
+Every backend reports the repair
+1
+=== page 2 ===
+Proc. Workshop on Scientific Document Parsing -- 2026
+counts are reported to the run log for every backend and every
+round.
+3  Results
+Table 1 lists the coverage of the demo run. The whole article
+is recovered with no interleaving.
+Table 1: Coverage of the demo run.
+source              chars   placed
+body                 3180     3180
+header/footer         116      116
+captions               67       67
+Figure 1: Reading order recovery on the two-column demo
+article.
+4  Conclusion
+Order first, then structure, then claims: with page-level
+evidence attached to every block, downstream agents can quote
+the source instead of trusting a fluent forgery. The demo run
+leaves nothing unresolved, which the audit verifies
+explicitly.
+References
+[1] R. Smith. An overview of the PDF file format. 1995.
+[2] pdfminer.six: PDF parsing with layout analysis. 2026.
+[3] T. Reader. Column detection heuristics for academic
+layout. 2024.
+2

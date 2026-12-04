@@ -1,0 +1,16 @@
+{
+  "backend": {
+    "name": "pdfminer.six",
+    "version": "20260107",
+    "mode": "layout"
+  },
+  "built_at": "2026-12-04T00:00:00Z",
+  "argv": [
+    "run_all.py (paths vary per run; see --input/--work/--out)"
+  ],
+  "pdf_sha256": "fa6c35086b9bd09a50624ef616216a6fc294399606086e3afaf1b016d426d8e2",
+  "extraction_sha256": "760870ca18986da1dc35128b75af44c6eca5f29667c5f4fc6606908b805b8fef",
+  "pages": 2,
+  "blocks": 51,
+  "plain_mode": false
+}

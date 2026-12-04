@@ -1,0 +1,1166 @@
+{
+  "backend": {
+    "name": "pdfminer.six",
+    "version": "20260107",
+    "mode": "layout"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mediabox": [
+        0,
+        0,
+        612.0,
+        792.0
+      ],
+      "n_header": 1,
+      "n_footer": 1,
+      "n_body": 29
+    },
+    {
+      "page": 2,
+      "mediabox": [
+        0,
+        0,
+        612.0,
+        792.0
+      ],
+      "n_header": 1,
+      "n_footer": 1,
+      "n_body": 18
+    }
+  ],
+  "layouts": {
+    "1": "two-column",
+    "2": "two-column"
+  },
+  "blocks": [
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        735.0,
+        406.2,
+        749.0
+      ],
+      "band": "body",
+      "text": "Reading Order Recovery for Two-Column Scientific PDFs",
+      "raw_lines": [
+        "Reading Order Recovery for Two-Column Scientific PDFs"
+      ],
+      "font_size": 14.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b01",
+      "layout": "two-column",
+      "col": "full",
+      "continuation_to": null,
+      "kind": "title"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        714.0,
+        195.0,
+        723.0
+      ],
+      "band": "body",
+      "text": "A. Curator, B. Verifier and C. Auditor",
+      "raw_lines": [
+        "A. Curator, B. Verifier and C. Auditor"
+      ],
+      "font_size": 9.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b02",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        694.0,
+        90.5,
+        703.0
+      ],
+      "band": "body",
+      "text": "Abstract",
+      "raw_lines": [
+        "Abstract"
+      ],
+      "font_size": 9.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b03",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "heading"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        627.8,
+        397.1,
+        688.3
+      ],
+      "band": "body",
+      "text": "We present a layout-aware extraction pipeline that recovers the reading order of two-column scientific PDFs. Blocks are grouped into full-width bands and columns; repeated header and footer bands are separated from the body; every retained block keeps a page number and a bounding box so each statement can be traced back to its origin. On a two-page mixed-layout article the pipeline accounts for 100 percent of extracted characters and never interleaves columns. Missing pieces, such as pages without a text layer, are reported as uncertainty instead of being guessed.",
+      "raw_lines": [
+        "We present a layout-aware extraction pipeline that recovers the reading order of two-column scientific",
+        "PDFs. Blocks are grouped into full-width bands and columns; repeated header and footer bands are",
+        "separated from the body; every retained block keeps a page number and a bounding box so each statement",
+        "can be traced back to its origin. On a two-page mixed-layout article the pipeline accounts for 100",
+        "percent of extracted characters and never interleaves columns. Missing pieces, such as pages without a",
+        "text layer, are reported as uncertainty instead of being guessed."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b04",
+      "layout": "two-column",
+      "col": "full",
+      "continuation_to": null,
+      "kind": "abstract"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        517.8,
+        121.5,
+        527.8
+      ],
+      "band": "body",
+      "text": "1 Introduction",
+      "raw_lines": [
+        "1  Introduction"
+      ],
+      "font_size": 10.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b05",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "heading"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        502.3,
+        252.5,
+        510.3
+      ],
+      "band": "body",
+      "text": "Scientific papers are usually typeset in two columns. A naive",
+      "raw_lines": [
+        "Scientific papers are usually typeset in two columns. A naive"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b06",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b07",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        491.8,
+        249.6,
+        499.8
+      ],
+      "band": "body",
+      "text": "extractor concatenates text in draw order or visual order and",
+      "raw_lines": [
+        "extractor concatenates text in draw order or visual order and"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b07",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b08",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        481.3,
+        238.3,
+        489.3
+      ],
+      "band": "body",
+      "text": "produces sentences that splice the two columns together.",
+      "raw_lines": [
+        "produces sentences that splice the two columns together."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b08",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        470.8,
+        256.5,
+        478.8
+      ],
+      "band": "body",
+      "text": "Downstream tasks such as translation, question answering and",
+      "raw_lines": [
+        "Downstream tasks such as translation, question answering and"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b09",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b10",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        460.3,
+        245.8,
+        468.3
+      ],
+      "band": "body",
+      "text": "knowledge extraction then read broken sentences. The first",
+      "raw_lines": [
+        "knowledge extraction then read broken sentences. The first"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b10",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b11",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        449.8,
+        244.9,
+        457.8
+      ],
+      "band": "body",
+      "text": "step of reliable parsing is therefore a correct reading order.",
+      "raw_lines": [
+        "step of reliable parsing is therefore a correct reading order."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b11",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        443.8,
+        234.3,
+        451.8
+      ],
+      "band": "body",
+      "text": "We keep three invariants. First, no character is dropped",
+      "raw_lines": [
+        "We keep three invariants. First, no character is dropped"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b12",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b13",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        433.3,
+        245.0,
+        441.3
+      ],
+      "band": "body",
+      "text": "silently: everything the backend extracts is either placed in",
+      "raw_lines": [
+        "silently: everything the backend extracts is either placed in"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b13",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b14",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        422.8,
+        235.4,
+        430.8
+      ],
+      "band": "body",
+      "text": "the body, kept as a header or footer band, or reported as",
+      "raw_lines": [
+        "the body, kept as a header or footer band, or reported as"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b14",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p01-b15",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        412.3,
+        258.3,
+        420.3
+      ],
+      "band": "body",
+      "text": "unresolved. Second, columns never interleave inside one band.",
+      "raw_lines": [
+        "unresolved. Second, columns never interleave inside one band."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b15",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        401.8,
+        229.6,
+        409.8
+      ],
+      "band": "body",
+      "text": "Third, every block carries a page and a bounding box.",
+      "raw_lines": [
+        "Third, every block carries a page and a bounding box."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b16",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        517.8,
+        354.2,
+        527.8
+      ],
+      "band": "body",
+      "text": "2 Methods",
+      "raw_lines": [
+        "2  Methods"
+      ],
+      "font_size": 10.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b17",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "heading"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        502.3,
+        488.7,
+        510.3
+      ],
+      "band": "body",
+      "text": "The pipeline works in five steps. Discover reads the case",
+      "raw_lines": [
+        "The pipeline works in five steps. Discover reads the case"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b18",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b19",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        491.8,
+        491.6,
+        499.8
+      ],
+      "band": "body",
+      "text": "metadata and locates the PDF. Probe selects an extraction",
+      "raw_lines": [
+        "metadata and locates the PDF. Probe selects an extraction"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b19",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b20",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        481.3,
+        497.6,
+        489.3
+      ],
+      "band": "body",
+      "text": "backend and records its name and version. Extract turns the",
+      "raw_lines": [
+        "backend and records its name and version. Extract turns the"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b20",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b21",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        470.8,
+        489.2,
+        478.8
+      ],
+      "band": "body",
+      "text": "page into text lines with boxes. Order detects the column",
+      "raw_lines": [
+        "page into text lines with boxes. Order detects the column"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b21",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b22",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        460.3,
+        485.9,
+        468.3
+      ],
+      "band": "body",
+      "text": "layout, separates repeated bands and sorts blocks. Audit",
+      "raw_lines": [
+        "layout, separates repeated bands and sorts blocks. Audit"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b22",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b23",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        449.8,
+        488.3,
+        457.8
+      ],
+      "band": "body",
+      "text": "replays every claim against the raw extraction before the",
+      "raw_lines": [
+        "replays every claim against the raw extraction before the"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b23",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b24",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        439.3,
+        495.6,
+        447.3
+      ],
+      "band": "body",
+      "text": "result is assembled, so a broken run fails loudly rather than",
+      "raw_lines": [
+        "result is assembled, so a broken run fails loudly rather than"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b24",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b25",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        428.8,
+        414.6,
+        436.8
+      ],
+      "band": "body",
+      "text": "shipping a smooth-looking guess.",
+      "raw_lines": [
+        "shipping a smooth-looking guess."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b25",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        422.8,
+        489.6,
+        430.8
+      ],
+      "band": "body",
+      "text": "Cross-page continuation is recorded, not merged: when a",
+      "raw_lines": [
+        "Cross-page continuation is recorded, not merged: when a"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b26",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b27",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        412.3,
+        502.1,
+        420.3
+      ],
+      "band": "body",
+      "text": "column ends mid-sentence we link the two blocks and let the",
+      "raw_lines": [
+        "column ends mid-sentence we link the two blocks and let the"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b27",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p01-b28",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        391.3,
+        483.0,
+        409.8
+      ],
+      "band": "body",
+      "text": "reader join them with one click; hyphenation like theoretical models is re-joined inside a block and counted.",
+      "raw_lines": [
+        "reader join them with one click; hyphenation like theo-",
+        "retical models is re-joined inside a block and counted."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 1,
+      "id": "p01-b28",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        307.0,
+        376.8,
+        411.4,
+        384.8
+      ],
+      "band": "body",
+      "text": "Every backend reports the repair",
+      "raw_lines": [
+        "Every backend reports the repair"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p01-b29",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p02-b01",
+      "kind": "body"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        57.0,
+        762.5,
+        215.6,
+        769.5
+      ],
+      "band": "header",
+      "text": "Proc. Workshop on Scientific Document Parsing -- 2026",
+      "raw_lines": [
+        "Proc. Workshop on Scientific Document Parsing -- 2026"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p01-h01",
+      "kind": "header"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        300.0,
+        38.5,
+        303.5,
+        45.5
+      ],
+      "band": "footer",
+      "text": "1",
+      "raw_lines": [
+        "1"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p01-f02",
+      "kind": "footer"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        727.8,
+        256.3,
+        746.3
+      ],
+      "band": "body",
+      "text": "counts are reported to the run log for every backend and every round.",
+      "raw_lines": [
+        "counts are reported to the run log for every backend and every",
+        "round."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b01",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        719.3,
+        98.1,
+        729.3
+      ],
+      "band": "body",
+      "text": "3 Results",
+      "raw_lines": [
+        "3  Results"
+      ],
+      "font_size": 10.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b02",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "heading"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        703.8,
+        251.6,
+        711.8
+      ],
+      "band": "body",
+      "text": "Table 1 lists the coverage of the demo run. The whole article",
+      "raw_lines": [
+        "Table 1 lists the coverage of the demo run. The whole article"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b03",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p02-b04",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        693.3,
+        164.3,
+        701.3
+      ],
+      "band": "body",
+      "text": "is recovered with no interleaving.",
+      "raw_lines": [
+        "is recovered with no interleaving."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b04",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        681.5,
+        163.0,
+        688.5
+      ],
+      "band": "body",
+      "text": "Table 1: Coverage of the demo run.",
+      "raw_lines": [
+        "Table 1: Coverage of the demo run."
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b05",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "caption"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        671.0,
+        138.1,
+        678.0
+      ],
+      "band": "body",
+      "text": "source chars placed",
+      "raw_lines": [
+        "source              chars   placed"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b06",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p02-b07",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        650.0,
+        141.6,
+        667.5
+      ],
+      "band": "body",
+      "text": "body 3180 3180 header/footer 116 116",
+      "raw_lines": [
+        "body                 3180     3180",
+        "header/footer         116      116"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b07",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": "p02-b08",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        639.5,
+        132.8,
+        646.5
+      ],
+      "band": "body",
+      "text": "captions 67 67",
+      "raw_lines": [
+        "captions               67       67"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b08",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        606.5,
+        223.0,
+        624.0
+      ],
+      "band": "body",
+      "text": "Figure 1: Reading order recovery on the two-column demo article.",
+      "raw_lines": [
+        "Figure 1: Reading order recovery on the two-column demo",
+        "article."
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b09",
+      "layout": "two-column",
+      "col": "left",
+      "continuation_to": null,
+      "kind": "caption"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        737.8,
+        364.8,
+        747.8
+      ],
+      "band": "body",
+      "text": "4 Conclusion",
+      "raw_lines": [
+        "4  Conclusion"
+      ],
+      "font_size": 10.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b10",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "heading"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        722.3,
+        482.7,
+        730.3
+      ],
+      "band": "body",
+      "text": "Order first, then structure, then claims: with page-level",
+      "raw_lines": [
+        "Order first, then structure, then claims: with page-level"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b11",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p02-b12",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        711.8,
+        510.3,
+        719.8
+      ],
+      "band": "body",
+      "text": "evidence attached to every block, downstream agents can quote",
+      "raw_lines": [
+        "evidence attached to every block, downstream agents can quote"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b12",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p02-b13",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        701.3,
+        500.1,
+        709.3
+      ],
+      "band": "body",
+      "text": "the source instead of trusting a fluent forgery. The demo run",
+      "raw_lines": [
+        "the source instead of trusting a fluent forgery. The demo run"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b13",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p02-b14",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        690.8,
+        469.9,
+        698.8
+      ],
+      "band": "body",
+      "text": "leaves nothing unresolved, which the audit verifies",
+      "raw_lines": [
+        "leaves nothing unresolved, which the audit verifies"
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b14",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": "p02-b15",
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        680.3,
+        339.2,
+        688.3
+      ],
+      "band": "body",
+      "text": "explicitly.",
+      "raw_lines": [
+        "explicitly."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b15",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "body"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        665.8,
+        353.6,
+        675.8
+      ],
+      "band": "body",
+      "text": "References",
+      "raw_lines": [
+        "References"
+      ],
+      "font_size": 10.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b16",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "heading"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        642.3,
+        491.4,
+        654.3
+      ],
+      "band": "body",
+      "text": "[1] R. Smith. An overview of the PDF file format. 1995. [2] pdfminer.six: PDF parsing with layout analysis. 2026.",
+      "raw_lines": [
+        "[1] R. Smith. An overview of the PDF file format. 1995.",
+        "[2] pdfminer.six: PDF parsing with layout analysis. 2026."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b17",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "reference"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        307.0,
+        627.8,
+        487.2,
+        646.3
+      ],
+      "band": "body",
+      "text": "[3] T. Reader. Column detection heuristics for academic layout. 2024.",
+      "raw_lines": [
+        "[3] T. Reader. Column detection heuristics for academic",
+        "layout. 2024."
+      ],
+      "font_size": 8.0,
+      "hyphen_repairs": 0,
+      "id": "p02-b18",
+      "layout": "two-column",
+      "col": "right",
+      "continuation_to": null,
+      "kind": "reference"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        57.0,
+        762.5,
+        215.6,
+        769.5
+      ],
+      "band": "header",
+      "text": "Proc. Workshop on Scientific Document Parsing -- 2026",
+      "raw_lines": [
+        "Proc. Workshop on Scientific Document Parsing -- 2026"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-h03",
+      "kind": "header"
+    },
+    {
+      "page": 2,
+      "bbox": [
+        300.0,
+        38.5,
+        303.5,
+        45.5
+      ],
+      "band": "footer",
+      "text": "2",
+      "raw_lines": [
+        "2"
+      ],
+      "font_size": 7.0,
+      "hyphen_repairs": 0,
+      "id": "p02-f04",
+      "kind": "footer"
+    }
+  ],
+  "order": {
+    "1": [
+      "p01-b01",
+      "p01-b02",
+      "p01-b03",
+      "p01-b04",
+      "p01-b05",
+      "p01-b06",
+      "p01-b07",
+      "p01-b08",
+      "p01-b09",
+      "p01-b10",
+      "p01-b11",
+      "p01-b12",
+      "p01-b13",
+      "p01-b14",
+      "p01-b15",
+      "p01-b16",
+      "p01-b17",
+      "p01-b18",
+      "p01-b19",
+      "p01-b20",
+      "p01-b21",
+      "p01-b22",
+      "p01-b23",
+      "p01-b24",
+      "p01-b25",
+      "p01-b26",
+      "p01-b27",
+      "p01-b28",
+      "p01-b29",
+      "p01-h01",
+      "p01-f02"
+    ],
+    "2": [
+      "p02-b01",
+      "p02-b02",
+      "p02-b03",
+      "p02-b04",
+      "p02-b05",
+      "p02-b06",
+      "p02-b07",
+      "p02-b08",
+      "p02-b09",
+      "p02-b10",
+      "p02-b11",
+      "p02-b12",
+      "p02-b13",
+      "p02-b14",
+      "p02-b15",
+      "p02-b16",
+      "p02-b17",
+      "p02-b18",
+      "p02-h03",
+      "p02-f04"
+    ]
+  }
+}

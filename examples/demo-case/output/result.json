@@ -1,0 +1,204 @@
+{
+  "case_id": "reading01-demo-two-column",
+  "status": "success",
+  "backend": {
+    "name": "pdfminer.six",
+    "version": "20260107",
+    "mode": "layout"
+  },
+  "pages": 2,
+  "output_contract": {
+    "title": "paper title with block evidence",
+    "abstract": "abstract text with block evidence",
+    "sections": "section list: heading + page + block ids",
+    "captions": "figure/table captions with page and block evidence",
+    "references": "reference items with block evidence",
+    "reading_order": "per-page ordered block ids",
+    "full_text": "markdown full text in reading order with [pXX-bNN] evidence tags"
+  },
+  "title": {
+    "text": "Reading Order Recovery for Two-Column Scientific PDFs",
+    "block": "p01-b01",
+    "page": 1
+  },
+  "abstract": {
+    "text": "We present a layout-aware extraction pipeline that recovers the reading order of two-column scientific PDFs. Blocks are grouped into full-width bands and columns; repeated header and footer bands are separated from the body; every retained block keeps a page number and a bounding box so each statement can be traced back to its origin. On a two-page mixed-layout article the pipeline accounts for 100 percent of extracted characters and never interleaves columns. Missing pieces, such as pages without a text layer, are reported as uncertainty instead of being guessed.",
+    "block": "p01-b04",
+    "page": 1
+  },
+  "sections": [
+    {
+      "heading": "Abstract",
+      "heading_block": "p01-b03",
+      "page": 1,
+      "blocks": [
+        "p01-b04"
+      ]
+    },
+    {
+      "heading": "1 Introduction",
+      "heading_block": "p01-b05",
+      "page": 1,
+      "blocks": [
+        "p01-b06",
+        "p01-b07",
+        "p01-b08",
+        "p01-b09",
+        "p01-b10",
+        "p01-b11",
+        "p01-b12",
+        "p01-b13",
+        "p01-b14",
+        "p01-b15",
+        "p01-b16"
+      ]
+    },
+    {
+      "heading": "2 Methods",
+      "heading_block": "p01-b17",
+      "page": 1,
+      "blocks": [
+        "p01-b18",
+        "p01-b19",
+        "p01-b20",
+        "p01-b21",
+        "p01-b22",
+        "p01-b23",
+        "p01-b24",
+        "p01-b25",
+        "p01-b26",
+        "p01-b27",
+        "p01-b28",
+        "p01-b29",
+        "p02-b01"
+      ]
+    },
+    {
+      "heading": "3 Results",
+      "heading_block": "p02-b02",
+      "page": 2,
+      "blocks": [
+        "p02-b03",
+        "p02-b04",
+        "p02-b05",
+        "p02-b06",
+        "p02-b07",
+        "p02-b08",
+        "p02-b09"
+      ]
+    },
+    {
+      "heading": "4 Conclusion",
+      "heading_block": "p02-b10",
+      "page": 2,
+      "blocks": [
+        "p02-b11",
+        "p02-b12",
+        "p02-b13",
+        "p02-b14",
+        "p02-b15"
+      ]
+    },
+    {
+      "heading": "References",
+      "heading_block": "p02-b16",
+      "page": 2,
+      "blocks": []
+    }
+  ],
+  "captions": [
+    {
+      "block": "p02-b05",
+      "page": 2,
+      "text": "Table 1: Coverage of the demo run."
+    },
+    {
+      "block": "p02-b09",
+      "page": 2,
+      "text": "Figure 1: Reading order recovery on the two-column demo article."
+    }
+  ],
+  "references": [
+    {
+      "text": "[1] R. Smith. An overview of the PDF file format. 1995. [2] pdfminer.six: PDF parsing with layout analysis. 2026.",
+      "block": "p02-b17",
+      "page": 2
+    },
+    {
+      "text": "[3] T. Reader. Column detection heuristics for academic layout. 2024.",
+      "block": "p02-b18",
+      "page": 2
+    }
+  ],
+  "reading_order": {
+    "1": [
+      "p01-b01",
+      "p01-b02",
+      "p01-b03",
+      "p01-b04",
+      "p01-b05",
+      "p01-b06",
+      "p01-b07",
+      "p01-b08",
+      "p01-b09",
+      "p01-b10",
+      "p01-b11",
+      "p01-b12",
+      "p01-b13",
+      "p01-b14",
+      "p01-b15",
+      "p01-b16",
+      "p01-b17",
+      "p01-b18",
+      "p01-b19",
+      "p01-b20",
+      "p01-b21",
+      "p01-b22",
+      "p01-b23",
+      "p01-b24",
+      "p01-b25",
+      "p01-b26",
+      "p01-b27",
+      "p01-b28",
+      "p01-b29",
+      "p01-h01",
+      "p01-f02"
+    ],
+    "2": [
+      "p02-b01",
+      "p02-b02",
+      "p02-b03",
+      "p02-b04",
+      "p02-b05",
+      "p02-b06",
+      "p02-b07",
+      "p02-b08",
+      "p02-b09",
+      "p02-b10",
+      "p02-b11",
+      "p02-b12",
+      "p02-b13",
+      "p02-b14",
+      "p02-b15",
+      "p02-b16",
+      "p02-b17",
+      "p02-b18",
+      "p02-h03",
+      "p02-f04"
+    ]
+  },
+  "full_text": "# [p01-b01] Reading Order Recovery for Two-Column Scientific PDFs\n\n[p01-b02] A. Curator, B. Verifier and C. Auditor\n\n## [p01-b03] Abstract\n\n[p01-b04] We present a layout-aware extraction pipeline that recovers the reading order of two-column scientific PDFs. Blocks are grouped into full-width bands and columns; repeated header and footer bands are separated from the body; every retained block keeps a page number and a bounding box so each statement can be traced back to its origin. On a two-page mixed-layout article the pipeline accounts for 100 percent of extracted characters and never interleaves columns. Missing pieces, such as pages without a text layer, are reported as uncertainty instead of being guessed.\n\n## [p01-b05] 1 Introduction\n\n[p01-b06] ->p01-b07 Scientific papers are usually typeset in two columns. A naive\n\n[p01-b07] ->p01-b08 extractor concatenates text in draw order or visual order and\n\n[p01-b08] produces sentences that splice the two columns together.\n\n[p01-b09] ->p01-b10 Downstream tasks such as translation, question answering and\n\n[p01-b10] ->p01-b11 knowledge extraction then read broken sentences. The first\n\n[p01-b11] step of reliable parsing is therefore a correct reading order.\n\n[p01-b12] ->p01-b13 We keep three invariants. First, no character is dropped\n\n[p01-b13] ->p01-b14 silently: everything the backend extracts is either placed in\n\n[p01-b14] ->p01-b15 the body, kept as a header or footer band, or reported as\n\n[p01-b15] unresolved. Second, columns never interleave inside one band.\n\n[p01-b16] Third, every block carries a page and a bounding box.\n\n## [p01-b17] 2 Methods\n\n[p01-b18] ->p01-b19 The pipeline works in five steps. Discover reads the case\n\n[p01-b19] ->p01-b20 metadata and locates the PDF. Probe selects an extraction\n\n[p01-b20] ->p01-b21 backend and records its name and version. Extract turns the\n\n[p01-b21] ->p01-b22 page into text lines with boxes. Order detects the column\n\n[p01-b22] ->p01-b23 layout, separates repeated bands and sorts blocks. Audit\n\n[p01-b23] ->p01-b24 replays every claim against the raw extraction before the\n\n[p01-b24] ->p01-b25 result is assembled, so a broken run fails loudly rather than\n\n[p01-b25] shipping a smooth-looking guess.\n\n[p01-b26] ->p01-b27 Cross-page continuation is recorded, not merged: when a\n\n[p01-b27] ->p01-b28 column ends mid-sentence we link the two blocks and let the\n\n[p01-b28] reader join them with one click; hyphenation like theoretical models is re-joined inside a block and counted.\n\n[p01-b29] ->p02-b01 Every backend reports the repair\n\n*[header p01-h01] Proc. Workshop on Scientific Document Parsing -- 2026*\n\n*[footer p01-f02] 1*\n\n[p02-b01] counts are reported to the run log for every backend and every round.\n\n## [p02-b02] 3 Results\n\n[p02-b03] ->p02-b04 Table 1 lists the coverage of the demo run. The whole article\n\n[p02-b04] is recovered with no interleaving.\n\n[p02-b05] Table 1: Coverage of the demo run.\n\n[p02-b06] ->p02-b07 source chars placed\n\n[p02-b07] ->p02-b08 body 3180 3180 header/footer 116 116\n\n[p02-b08] captions 67 67\n\n[p02-b09] Figure 1: Reading order recovery on the two-column demo article.\n\n## [p02-b10] 4 Conclusion\n\n[p02-b11] ->p02-b12 Order first, then structure, then claims: with page-level\n\n[p02-b12] ->p02-b13 evidence attached to every block, downstream agents can quote\n\n[p02-b13] ->p02-b14 the source instead of trusting a fluent forgery. The demo run\n\n[p02-b14] ->p02-b15 leaves nothing unresolved, which the audit verifies\n\n[p02-b15] explicitly.\n\n## [p02-b16] References\n\n[p02-b17] [1] R. Smith. An overview of the PDF file format. 1995. [2] pdfminer.six: PDF parsing with layout analysis. 2026.\n\n[p02-b18] [3] T. Reader. Column detection heuristics for academic layout. 2024.\n\n*[header p02-h03] Proc. Workshop on Scientific Document Parsing -- 2026*\n\n*[footer p02-f04] 2*",
+  "uncertainty": [],
+  "sources": {
+    "extraction": "extraction.txt (raw backend dump, per page)",
+    "blocks": "blocks.json (evidence: id/page/bbox/band/kind)",
+    "diagnosis": "diagnosis.json (layouts/bands/accounting)",
+    "task": "task.md"
+  },
+  "built_at": "2026-12-04T00:00:00Z",
+  "qa": {
+    "audit_total": 16,
+    "audit_errors": 0,
+    "audit_warnings": 0
+  }
+}

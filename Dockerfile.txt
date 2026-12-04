@@ -1,0 +1,19 @@
+# pdf-column-doctor — pinned image layout
+#
+# The evaluation image (scientific-python + pdf-text-tool/pdf-render-tool)
+# already ships PDF tooling; pdfminer.six is installed via requirements.txt
+# when absent. This file documents the layout and ships as Dockerfile.txt
+# because the platform resource whitelist only accepts text extensions.
+#
+# runtime layout:
+#   /input            case.json, task.md, and the PDF to parse
+#                     (bundle form: paper.pdf.txt, restored at runtime by
+#                     scripts/run_all.py discover)
+#   /app/work         the PDF copy and extraction intermediates live here
+#   /app/output       result.json, report.md, blocks.json, extraction.txt,
+#                     diagnosis.json, buildinfo.json, qa-report.json,
+#                     SHA256SUMS
+#   /skills/weekly-skill   this skill installed by the evaluator
+#
+# backend probe order: pdfminer.six, pdftotext -bbox, pdftotext, pypdf
+# honest degradation: plain mode -> reading order unverified -> uncertainty
